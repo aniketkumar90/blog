@@ -31,11 +31,19 @@ export default function Login({ user, setUser }) {
     setError('');
     try {
       const { data } = await axios.post('/api/auth/login', form, { withCredentials: true });
-      if (data && data.token) {
-        localStorage.setItem('token', data.token);
+      const profile = data?.user || data;
+      if (!data || typeof data !== 'object' || !data.token || !profile?.role) {
+        throw new Error('Authentication server did not return a valid login response.');
       }
-      setUser(data);
-      navigate(data.role === 'admin' ? '/admin' : '/');
+      if (profile.role !== 'admin') {
+        localStorage.removeItem('token');
+        setUser(null);
+        setError('This account does not have admin access.');
+        return;
+      }
+      localStorage.setItem('token', data.token);
+      setUser(profile);
+      navigate('/admin');
     } catch (err) {
       setError(err.response?.data?.message || 'Login failed. Please try again.');
     } finally {

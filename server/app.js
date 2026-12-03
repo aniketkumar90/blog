@@ -12,16 +12,13 @@ validateEnv();
 const app = express();
 
 const getSiteUrl = (req) => {
+  const configuredUrl = (process.env.CLIENT_URL || '').split(',')[0].trim().replace(/\/+$/, '');
+  if (configuredUrl) return configuredUrl;
+
   const forwardedHost = req.get('x-forwarded-host');
   const forwardedProto = req.get('x-forwarded-proto');
   const host = (forwardedHost || req.get('host') || '').split(',')[0].trim();
   const protocol = (forwardedProto || req.protocol || 'https').split(',')[0].trim();
-  // On Vercel, derive canonical/feed URLs from the active request host so previews
-  // and production domains never inherit a stale CLIENT_URL from another website.
-  if (process.env.VERCEL && host) return `${protocol}://${host}`;
-
-  const configuredUrl = (process.env.CLIENT_URL || '').split(',')[0].trim().replace(/\/+$/, '');
-  if (configuredUrl) return configuredUrl;
   return host ? `${protocol}://${host}` : '';
 };
 

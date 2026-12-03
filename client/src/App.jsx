@@ -76,7 +76,13 @@ export default function App() {
     axios
       .get('/api/auth/me', { withCredentials: true, headers })
       .then((res) => {
-        if (res.data) setUser(res.data.user || res.data);
+        const profile = res.data?.user || res.data;
+        if (profile && typeof profile === 'object' && profile.role) {
+          setUser(profile);
+        } else {
+          setUser(null);
+          localStorage.removeItem('token');
+        }
       })
       .catch((err) => {
         const status = err?.response?.status;
