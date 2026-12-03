@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1112 361" role="img" aria-labelledby="title">
+  <title id="title">Digital Business Desk</title>
+  <defs>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#0878ed"/><stop offset=".52" stop-color="#063889"/><stop offset="1" stop-color="#071d58"/></linearGradient>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#15b7ff"/><stop offset="1" stop-color="#0754d7"/></linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ff7900"/><stop offset="1" stop-color="#ffb900"/></linearGradient>
+  </defs>
+  <path fill="#fff" d="M0 0h1112v361H0z"/>
+  <g font-family="Arial, Helvetica, sans-serif" font-weight="900">
+    <text x="42" y="325" font-size="300" font-style="italic" fill="url(#blue)" letter-spacing="-32">DB</text>
+    <path d="M35 280C122 156 302 52 390 66c88 14-11 117-91 176C214 305 100 345 39 330" fill="none" stroke="url(#gold)" stroke-width="25" stroke-linecap="round"/>
+    <g fill="url(#sky)"><path d="M103 289v-58h26v58z"/><path d="M137 289v-83h26v83z"/><path d="M171 289v-113h26v113z"/><path d="m179 179 29-34 22 22 12-42 22 7-22 77-28-27-27 31z"/></g>
+    <g fill="#0873df"><path d="M440 36h25v25h-25z"/><path d="M474 9h25v25h-25z"/><path d="M474 43h25v25h-25z"/></g><path d="M508 27h18v18h-18z" fill="#ff9c00"/>
+    <text x="548" y="163" font-size="103" fill="#0a245e" letter-spacing="-5">Digital</text>
+    <text x="530" y="265" font-size="103" fill="url(#sky)" letter-spacing="-6">Business</text>
+    <path d="M514 324h148" stroke="url(#gold)" stroke-width="6"/>
+    <text x="679" y="355" font-size="91" fill="#071c50" letter-spacing="-4">Desk</text>
+    <path d="M952 324h137" stroke="url(#gold)" stroke-width="6"/>
+  </g>
+</svg>
