@@ -7,18 +7,6 @@
       "includeFiles": "client/dist/**"
     }
   },
-  "redirects": [
-    {
-      "source": "/blog/kashmir-university-distance-education-2",
-      "destination": "/blog/kashmir-university-distance-education",
-      "statusCode": 301
-    },
-    {
-      "source": "/blogs/kashmir-university-distance-education-2",
-      "destination": "/blog/kashmir-university-distance-education",
-      "statusCode": 301
-    }
-  ],
   "rewrites": [
     {
       "source": "/api/(.*)",
