@@ -112,16 +112,6 @@ export default function Admin({ user, setUser }) {
         return { error: data?.message || 'Incorrect password. Access denied.' };
       }
     } catch (err) {
-      const envPass = (import.meta.env.VITE_LEADS_LOCK_PASSWORD || '909792').trim();
-      if (cleanPass === envPass) {
-        sessionStorage.setItem('dbd_leads_unlocked', 'true');
-        sessionStorage.setItem('dbd_leads_lock_key', cleanPass);
-        setIsLeadsUnlocked(true);
-        setLeadsLockKey(cleanPass);
-        setShowUnlockModal(false);
-        fetchInquiryStats(cleanPass);
-        return { success: true };
-      }
       return {
         error: err?.response?.data?.message || 'Incorrect password. Access denied.',
       };
