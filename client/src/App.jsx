@@ -48,11 +48,7 @@ function AppContent({ user, setUser, authLoading }) {
                 <div style={{ minHeight: '60vh', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                   <div style={{ color: '#64748b', fontSize: 14 }}>Loading...</div>
                 </div>
-              ) : user ? (
-                <Admin user={user} setUser={setUser} />
-              ) : localStorage.getItem('token') ? (
-                // Token exists but auth check may have failed due to cold start — attempt to access Admin
-                // The Admin page itself will redirect to login if the token is truly invalid
+              ) : user?.role === 'admin' ? (
                 <Admin user={user} setUser={setUser} />
               ) : (
                 <Navigate to="/login" replace />
@@ -84,13 +80,9 @@ export default function App() {
       })
       .catch((err) => {
         const status = err?.response?.status;
-        const msg = err?.response?.data?.message || '';
-        // Only clear token if server explicitly confirms token is expired/invalid, not when token was just omitted
-        if (status === 401 && (msg.includes('invalid') || msg.includes('expired'))) {
+        if (status === 401 || status === 403) {
           setUser(null);
           localStorage.removeItem('token');
-        } else if (status === 403) {
-          setUser(null);
         }
       })
       .finally(() => {

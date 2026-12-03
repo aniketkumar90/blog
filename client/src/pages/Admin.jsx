@@ -42,12 +42,7 @@ export default function Admin({ user, setUser }) {
   });
   const [showUnlockModal, setShowUnlockModal] = useState(false);
 
-  // Default fallback user if not logged in
-  const currentUser = user || {
-    name: 'Admin',
-    email: 'Admin account',
-    role: 'admin',
-  };
+  const currentUser = user;
 
   const handleLockLeads = () => {
     sessionStorage.removeItem('dbd_leads_unlocked');
@@ -150,22 +145,6 @@ export default function Admin({ user, setUser }) {
 
   // Fetch blogs data and inquiry stats
   useEffect(() => {
-    // If user prop is null but token exists (e.g. cold-start auth failure), re-attempt profile fetch
-    const token = localStorage.getItem('token');
-    if (!user && token && setUser) {
-      axios
-        .get('/api/auth/me', { withCredentials: true })
-        .then((res) => {
-          if (res.data) setUser(res.data.user || res.data);
-        })
-        .catch((err) => {
-          // If 401 — token is truly invalid, redirect to login
-          if (err?.response?.status === 401 || err?.response?.status === 403) {
-            localStorage.removeItem('token');
-            navigate('/login', { replace: true });
-          }
-        });
-    }
     fetchBlogs();
 
     // If leads were previously unlocked in this active session, load stats with saved key
